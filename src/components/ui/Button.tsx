@@ -176,6 +176,16 @@ export const IconButton: React.FC<IconButtonProps> = ({
         href={href}
         aria-label={props["aria-label"] ?? tooltip ?? icon}
         className={classes}
+        onClick={(e) => {
+          if (href.startsWith("/#") && window.location.pathname === "/") {
+            const target = document.getElementById(href.slice(2));
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: "smooth" });
+              window.history.replaceState(null, "", href);
+            }
+          }
+        }}
       >
         {inner}
       </Link>
