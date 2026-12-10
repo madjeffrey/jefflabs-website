@@ -9,7 +9,7 @@ import { Icon } from "@/components/ui/Icon";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-async function subscribe(email: string): Promise<string> {
+async function subscribe(email: string, website: string): Promise<string> {
   if (!newsletterForm.embedId && !newsletterForm.endpointUrl) {
     await new Promise((resolve) => setTimeout(resolve, 450));
     return "";
@@ -19,13 +19,16 @@ async function subscribe(email: string): Promise<string> {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        embedPublicId: newsletterForm.embedId,
+        embedPublicId: newsletterForm.embedId || undefined,
         email,
+        website: website || undefined,
         sourcePath: window.location.pathname,
         referrer: document.referrer || undefined,
       }),
     });
     if (res.ok) return "";
+    const data = (await res.json().catch(() => null)) as { error?: string } | null;
+    if (data?.error) return data.error;
     if (res.status === 400) return "Please enter a valid email address.";
     return "Something went wrong. Please try again.";
   } catch {
@@ -45,7 +48,8 @@ export const Newsletter: React.FC<{ className?: string }> = ({ className = "" })
 
   return (
     <section
-      className={`relative my-8 flex w-full flex-col items-center overflow-hidden rounded-2xl border border-border bg-surface px-6 py-12 text-center shadow-glass backdrop-blur-md sm:px-12 ${className}`.trim()}
+      id="newsletter"
+      className={`relative my-8 flex w-full scroll-mt-24 flex-col items-center overflow-hidden rounded-2xl border border-border bg-surface px-6 py-12 text-center shadow-glass backdrop-blur-md sm:px-12 ${className}`.trim()}
     >
       <BackgroundEffects effects={newsletterForm.effects} contained />
 
@@ -67,14 +71,16 @@ export const Newsletter: React.FC<{ className?: string }> = ({ className = "" })
             className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-5 py-2.5 text-sm font-medium text-emerald-400"
           >
             <Icon name="check" size="s" />
-            <span>Subscribed — thank you for joining.</span>
+            <span>Subscribed — thank you for your curiosity.</span>
           </div>
         ) : (
           <form
             noValidate
             onSubmit={async (e) => {
               e.preventDefault();
-              const email = String(new FormData(e.currentTarget).get("email") ?? "").trim();
+              const formData = new FormData(e.currentTarget);
+              const email = String(formData.get("email") ?? "").trim();
+              const website = String(formData.get("website") ?? "").trim();
               const message = email ? validate(email) : "Please enter your email address.";
               if (message) {
                 setError(message);
@@ -82,13 +88,21 @@ export const Newsletter: React.FC<{ className?: string }> = ({ className = "" })
               }
               setError("");
               setSending(true);
-              const failure = await subscribe(email);
+              const failure = await subscribe(email, website);
               setSending(false);
               if (failure) setError(failure);
               else setSubmitted(true);
             }}
             className="mt-4 flex w-full max-w-md flex-col gap-3 sm:flex-row sm:items-start"
           >
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="sr-only"
+            />
             <Input
               id="newsletter-email"
               name="email"

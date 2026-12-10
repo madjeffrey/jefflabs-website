@@ -115,7 +115,7 @@ const effects: EffectsConfig = {
 };
 
 const newsletterForm: NewsletterFormConfig = {
-  endpointUrl: "",
+  endpointUrl: "/api/newsletter",
   embedId: "",
   effects: {
     mask: {

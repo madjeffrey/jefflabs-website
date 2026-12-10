@@ -7,7 +7,7 @@ const person: Person = {
   name: "Jeff Madro",
   role: "Honors Computing Science (AI) · University of Alberta",
   avatar: "/images/profile2.jpg",
-  email: "tmp@temporary.com",
+  email: "jeff@curious.jefflabs.ca",
   location: "Canada/Mountain",
   languages: ["English", "French"],
   locale: "en",
@@ -41,7 +41,12 @@ const social: Social = [
     icon: "email",
     link: `mailto:${person.email}`,
     essential: true,
-    display: false,
+  },
+  {
+    name: "Newsletter",
+    icon: "article",
+    link: "/#newsletter",
+    essential: true,
   },
   {
     name: "GitHub",
