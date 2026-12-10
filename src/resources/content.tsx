@@ -215,7 +215,7 @@ const about: About = {
         achievements: [
           <>
             Managed critical technical infrastructure and camera equipment deployments for
-            high-stakes live broadcasts, including the 2024 and 2025 NHL Stanley Cup Finals, NHL
+            high-stakes live broadcasts, including the 2024 and 2025 NHL Stanley Cup Finals, UFC fight night, NHL
             games, and CFL games.
           </>,
         ],
