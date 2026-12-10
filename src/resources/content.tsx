@@ -20,7 +20,7 @@ const person: Person = {
 
 const newsletter: Newsletter = {
   display: true,
-  title: <>Subscribe for my incomplete ideas</>,
+  title: <>Subscribe for my Incomplete Ideas</>,
   description: (
     <>
       Occasional essays and reflections on AI, philosophy, and lessons learned — straight to your
