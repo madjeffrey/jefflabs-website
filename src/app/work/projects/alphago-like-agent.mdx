@@ -1,0 +1,47 @@
+---
+title: "AlphaGo-like Agent"
+publishedAt: "2026-11-01"
+summary: "Gomoku-playing agent combining a Convolutional Neural Network with Monte Carlo Tree Search on a 10×10 line-length scoring variant, achieving an 87% win rate against baseline MCTS over 10,000 simulated games."
+tag: "Games"
+images:
+  - "/images/projects/project-01/cover-03.jpg"
+  - "/images/projects/project-01/image-03.jpg"
+team:
+  - name: "Jeff Madro"
+    role: "AI & RL Researcher"
+    avatar: "/images/profile2.jpg"
+    linkedIn: "https://www.linkedin.com/in/jeff-mad/"
+link: "https://github.com/madjeffrey"
+---
+
+## Overview
+
+**Sep. 2025 – Present**
+
+Developed an autonomous Gomoku-playing agent inspired by AlphaGo, pairing a **Convolutional Neural Network (CNN)** with **Monte Carlo Tree Search (MCTS)** to learn policy and value estimates through self-play. The agent plays a Tic-Tac-Toe-like game on a **10×10 board** using a line-length scoring mechanic to evaluate terminal board states and determine the winner.
+
+## Architecture & Search
+
+- **CNN Policy-Value Guidance**: Convolutional residual layers encode spatial board patterns (threats, forks, and open-line extensions) to output move priors and position evaluations for MCTS leaf nodes.
+- **10×10 Line-Length Scoring Rules**: Evaluates connected stone sequences on a 10×10 grid rather than simple five-in-a-row termination, rewarding strategic multi-line control across the board.
+- **Self-Play & Containerized Training**: Reproducible training and evaluation runs packaged in Docker with NumPy-accelerated board state simulation.
+
+## Evaluation & Visualization
+
+- Achieved an **87% win rate** against a baseline MCTS opponent across **10,000 simulated games**.
+- Built automated **Matplotlib** diagnostic visualizations tracking the agent's win rate and playing strength across training iterations to benchmark against prior checkpoints and baseline opponents.
+
+<Table
+  data={{
+    headers: ["Benchmark", "Games Simulated", "Win Rate vs. Baseline MCTS", "Board Variant"],
+    rows: [
+      ["Baseline MCTS (Uniform Prior)", "10,000", "50.0%", "10×10 Line-Length Score"],
+      ["CNN + MCTS Agent", "10,000", "87.0%", "10×10 Line-Length Score"]
+    ]
+  }}
+/>
+
+## Technologies
+
+- **Language & ML**: Python, NumPy, Matplotlib
+- **Infrastructure**: Docker, GitHub

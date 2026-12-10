@@ -300,13 +300,23 @@ export default function About() {
               </h2>
               <div className="flex flex-col gap-7">
                 {about.awards.items.map((award, index) => (
-                  <div key={`${award.title}-${index}`}>
+                  <div
+                    key={`${award.title}-${index}`}
+                    className={
+                      award.highlight
+                        ? "rounded-2xl border border-border-brand bg-brand-soft/45 px-5 py-4"
+                        : undefined
+                    }
+                  >
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <h3
                         id={award.title}
-                        className="font-heading text-lg sm:text-xl font-bold text-fg"
+                        className="inline-flex items-center gap-2 font-heading text-lg sm:text-xl font-bold text-fg"
                       >
-                        {award.title}
+                        {award.highlight && (
+                          <Icon name="trophy" size="s" className="shrink-0 text-brand" />
+                        )}
+                        <span>{award.title}</span>
                       </h3>
                       {award.date && (
                         <span className="text-sm text-fg-muted">{award.date}</span>

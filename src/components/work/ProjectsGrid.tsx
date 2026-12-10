@@ -24,14 +24,20 @@ interface ProjectsGridProps {
   compact?: boolean;
 }
 
-const DOMAIN_ORDER = ["RL Research", "Robotics", "Games", "Systems"];
+const DOMAIN_ORDER = ["RL Research", "Robotics", "Games", "Systems", "Software"];
 
 export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
   projects,
   enableFilter = false,
   compact = false,
 }) => {
-  const [activeTag, setActiveTag] = useState<string>("All");
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
+
+  const toggleTag = (tag: string) => {
+    setSelectedTags((prev) =>
+      prev.includes(tag) ? prev.filter((item) => item !== tag) : [...prev, tag],
+    );
+  };
 
   const filterTags = useMemo(() => {
     const counts = new Map<string, number>();
@@ -52,9 +58,9 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
   }, [projects]);
 
   const visibleProjects = useMemo(() => {
-    if (!enableFilter || activeTag === "All") return projects;
-    return projects.filter((p) => p.tag === activeTag);
-  }, [projects, enableFilter, activeTag]);
+    if (!enableFilter || selectedTags.length === 0) return projects;
+    return projects.filter((p) => Boolean(p.tag && selectedTags.includes(p.tag)));
+  }, [projects, enableFilter, selectedTags]);
 
   if (compact) {
     return (
@@ -100,8 +106,9 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
         <FilterBar
           options={filterTags}
           totalCount={projects.length}
-          activeTag={activeTag}
-          onSelect={setActiveTag}
+          selectedTags={selectedTags}
+          onToggleTag={toggleTag}
+          onClear={() => setSelectedTags([])}
           ariaLabel="Filter projects by domain"
         />
       )}

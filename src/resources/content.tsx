@@ -5,7 +5,7 @@ const person: Person = {
   firstName: "Jeff",
   lastName: "Madro",
   name: "Jeff Madro",
-  role: "Senior AI & Reinforcement Learning Engineer",
+  role: "Honors Computing Science (AI) · University of Alberta",
   avatar: "/images/profile2.jpg",
   email: "jeffmadro@gmail.com",
   location: "Canada/Mountain",
@@ -14,7 +14,7 @@ const person: Person = {
   research: {
     focus: "Reinforcement Learning & Autonomous Decision Systems",
     domains: ["Reinforcement Learning", "Robotics & Control", "Games & Multi-Agent AI"],
-    coreStack: ["PyTorch", "JAX", "C++", "MuJoCo", "Isaac Lab", "ROS 2", "CUDA", "TypeScript"],
+    coreStack: ["Python", "PyTorch", "C/C++", "NumPy", "Pandas", "Docker", "Linux", "Proxmox"],
   },
 };
 
@@ -31,12 +31,6 @@ const newsletter: Newsletter = {
 
 const social: Social = [
   {
-    name: "GitHub",
-    icon: "github",
-    link: "https://github.com/madjeffrey",
-    essential: true,
-  },
-  {
     name: "LinkedIn",
     icon: "linkedin",
     link: "https://www.linkedin.com/in/jeff-mad/",
@@ -48,6 +42,12 @@ const social: Social = [
     link: `mailto:${person.email}`,
     essential: true,
   },
+  {
+    name: "GitHub",
+    icon: "github",
+    link: "https://github.com/madjeffrey",
+    essential: true,
+  },
 ];
 
 const home: Home = {
@@ -55,13 +55,13 @@ const home: Home = {
   image: "/images/og/home.jpg",
   label: "Home",
   title: "Jeff's Lab",
-  description: `Portfolio and blog of ${person.name}, Senior AI Engineer specializing in reinforcement learning, robotics control, and game AI systems.`,
+  description: `Portfolio and blog of ${person.name} — Honors Computing Science (AI) at the University of Alberta, researching reinforcement learning, search, and robotics.`,
   headline: <>Reinforcement learning for robotics and games</>,
   featured: {
     display: true,
     title: (
       <span className="inline-flex items-center gap-3">
-        <span className="font-medium text-fg">Sim-to-Real RL</span>
+        <span className="font-medium text-fg">AlphaGo-like Agent</span>
         <span className="h-3.5 w-px bg-border-brand" />
         <span className="text-brand">Featured work</span>
       </span>
@@ -70,11 +70,11 @@ const home: Home = {
   },
   subline: (
     <>
-      I&apos;m {person.firstName}, a senior AI engineer researching{" "}
+      I&apos;m {person.firstName}, an undergraduate student-athlete in Honors Computing Science, specializing in AI <br />
+      My primary research interests are{" "}
       <strong className="font-semibold text-fg">reinforcement learning</strong>,{" "}
-      <strong className="font-semibold text-fg">robotics</strong>, and{" "}
-      <strong className="font-semibold text-fg">games</strong> — building scalable
-      control and decision systems.
+      <strong className="font-semibold text-fg">search</strong>, and{" "}
+      <strong className="font-semibold text-fg">robotics</strong>
     </>
   ),
   researchPillars: [
@@ -109,7 +109,7 @@ const about: About = {
   path: "/about",
   label: "About",
   title: `About – ${person.name}`,
-  description: `Meet ${person.name}, ${person.role} focused on reinforcement learning, robotics, and games.`,
+  description: `Meet ${person.name} — Honors Computing Science (AI) student at the University of Alberta focused on reinforcement learning, search, and robotics.`,
   tableOfContent: {
     display: true,
     subItems: false,
@@ -128,16 +128,17 @@ const about: About = {
     description: (
       <>
         <p>
-          {person.firstName} is a senior AI and reinforcement learning engineer focused on building
-          autonomous decision-making systems that operate reliably under physical and strategic
-          uncertainty. His work spans policy optimization, learned world models, and scalable
-          distributed simulation for continuous control and multi-agent environments.
+          {person.firstName} is an undergraduate student at the University of Alberta studying honors computing science with a specialization in Artificial Intelligence.
+          His research interests include reinforcement learning, search, and their applications in robotics and games. He is particularly interested in developing algorithms that can learn to make decisions in complex, dynamic environments, and applying these algorithms to real-world problems.
         </p>
         <p>
+          In his free time, {person.firstName} play's for the University of Alberta Golden Bears varsity volleyball team, where he has developed strong teamwork and leadership skills. He has succeeded academically and athletically, while balancing the demanding schedule of a student-athlete. 
+        </p>
+        {/* <p>
           Across robotics and games, he builds end-to-end training and evaluation infrastructure —
           from vectorized GPU physics rollouts and sim-to-real system identification to batched
           Monte Carlo Tree Search engines and reproducible experiment benchmarks.
-        </p>
+        </p> */}
       </>
     ),
   },
@@ -146,35 +147,75 @@ const about: About = {
     title: "Work Experience",
     experiences: [
       {
-        company: "Jeff's Lab — Independent RL Research & Systems",
-        timeframe: "2023 - Present",
-        role: "Senior AI & Reinforcement Learning Engineer",
+        company: "University of Alberta — NeuralSymbolic AI",
+        timeframe: "May 2026 – Aug. 2026",
+        role: "Undergraduate Research Assistant (under Dr. Vadim Bulitko)",
         achievements: [
           <>
-            Designed GPU-accelerated reinforcement learning pipelines and asymmetric actor-critic
-            policies for legged locomotion and contact-rich manipulation tasks with zero-shot
-            sim-to-real transfer.
+            Engineered neural network classifiers to evaluate partial search spaces on Romanian
+            Crossword Puzzles, achieving 91% prediction accuracy and accelerating solution
+            discovery by 3×.
           </>,
           <>
-            Engineered distributed self-play and batched tree-search evaluation harnesses in
-            Python, JAX, and C++ to benchmark policy robustness against adaptive agents.
+            Optimized genetic algorithms across Digital Research Alliance of Canada distributed
+            computing clusters, resolving input data bottlenecks to process complex search spaces.
+          </>,
+          <>
+            Processed 20,000+ grid completions using SQL to streamline data visualization and
+            symbolic formula interpretation.
+          </>,
+          <>
+            Managed collaborative version control using Git, actively resolving merge conflicts to
+            maintain a stable codebase across the research team.
           </>,
         ],
         images: [],
       },
       {
-        company: "Autonomous Systems & ML Engineering",
-        timeframe: "2020 - 2023",
-        role: "Machine Learning Systems Engineer",
+        company: "University of Alberta — Rehabilitation Robotics Lab",
+        timeframe: "Jul. 2022 – Aug. 2022",
+        role: "Undergraduate Research Assistant (under Dr. Greg Kawchuk)",
         achievements: [
           <>
-            Built low-latency perception, state estimation, and real-time inference services
-            integrating PyTorch models with C++ runtime pipelines and ROS 2 control loops.
+            Trained a natural language processing model using PyTorch, Pandas, and Word2Vec to
+            identify novel medical treatments via vector arithmetic.
           </>,
           <>
-            Architected reproducible experiment tracking, automated regression suites, and
-            full-stack visualization interfaces for inspecting policy rollouts and reward
-            diagnostics.
+            Architected a retrieval system using the Elsevier API to ingest 30,000+ academic
+            papers, establishing the core training dataset for the NLP agent.
+          </>,
+          <>
+            Collaborated in daily stand-up meetings, aided construction of back-health monitoring
+            tools within the lab, presented findings at the research fair, and contributed work
+            used in a successful grant application.
+          </>,
+        ],
+        images: [],
+      },
+      {
+        company: "Volleyball Alberta",
+        timeframe: "Jul. 2023 – Aug. 2025",
+        role: "Head Coach",
+        achievements: [
+          <>
+            Scaled camp interest by more than 160% (from 3 to 8 camps per summer), designing and
+            executing targeted technical training plans for 400+ athletes.
+          </>,
+          <>
+            Led large-group position-specific technical practices and structured court sessions.
+          </>,
+        ],
+        images: [],
+      },
+      {
+        company: "TSN / Sportsnet",
+        timeframe: "Jul. 2022 – Aug. 2025",
+        role: "Broadcasting Assistant",
+        achievements: [
+          <>
+            Managed critical technical infrastructure and camera equipment deployments for
+            high-stakes live broadcasts, including the 2024 and 2025 NHL Stanley Cup Finals, NHL
+            games, and CFL games.
           </>,
         ],
         images: [],
@@ -186,20 +227,16 @@ const about: About = {
     title: "Education",
     institutions: [
       {
-        name: "Machine Learning & Reinforcement Learning",
+        name: "University of Alberta",
+        degree: "Honors Bachelor of Science in Computing Science",
+        timeframe: "2023 – 2027",
         description: (
           <>
-            Policy gradient methods, off-policy actor-critic architectures, model-based planning,
-            and multi-agent self-play dynamics.
-          </>
-        ),
-      },
-      {
-        name: "Robotics, Control & Simulation Systems",
-        description: (
-          <>
-            Rigid-body physics simulation, state estimation, domain randomization, and real-time
-            embedded inference for hardware deployment.
+            Academic Profile: 3.9/4.0 GPA, Dean&apos;s Honor Roll, 3× Academic All-Canadian,
+            Amdahl Academic Achievement Recipient, and Al Hamilton Recipient with a specialization
+            in Artificial Intelligence. Varsity player for the Golden Bears Volleyball Team (U
+            Sports National Championship: 1× Gold, 1× Silver; Canada West Championship: 1× Gold,
+            1× Silver).
           </>
         ),
       },
@@ -210,49 +247,55 @@ const about: About = {
     title: "Technical Skills",
     skills: [
       {
-        title: "Reinforcement Learning & Deep Learning",
+        title: "Languages",
         description: (
           <>
-            Implementing vectorized training loops, custom policy/value architectures, latent world
-            models, and GPU-accelerated tree search pipelines.
+            Core systems, scientific computing, database, and application programming languages.
           </>
         ),
         tags: [
           { name: "Python", icon: "python" },
+          { name: "C / C++", icon: "cplusplus" },
+          { name: "Java", icon: "java" },
+          { name: "SQL (SQLite)", icon: "sqlite" },
+          { name: "Bash", icon: "bash" },
+          { name: "MATLAB", icon: "code" },
+        ],
+        images: [],
+      },
+      {
+        title: "Libraries & Machine Learning",
+        description: (
+          <>
+            Deep learning, data processing, numerical computation, and experiment visualization
+            libraries.
+          </>
+        ),
+        tags: [
           { name: "PyTorch", icon: "pytorch" },
-          { name: "CUDA / NVIDIA", icon: "nvidia" },
+          { name: "NumPy", icon: "numpy" },
+          { name: "Pandas", icon: "pandas" },
+          { name: "Matplotlib", icon: "chart" },
         ],
         images: [],
       },
       {
-        title: "Robotics Simulation & Control",
+        title: "Developer Tools & Infrastructure",
         description: (
           <>
-            Developing high-frequency control loops, physics environments, visual state estimation,
-            and sim-to-real deployment pipelines.
+            Version control, virtualization, containerization, Linux server administration, and
+            distributed HPC clusters.
           </>
         ),
         tags: [
-          { name: "C++", icon: "cplusplus" },
-          { name: "ROS 2", icon: "ros" },
-          { name: "OpenCV", icon: "opencv" },
-          { name: "Linux", icon: "linux" },
-        ],
-        images: [],
-      },
-      {
-        title: "Systems, Tooling & Web",
-        description: (
-          <>
-            Building reproducible containerized workloads, high-throughput telemetry backends, and
-            clean interactive research dashboards.
-          </>
-        ),
-        tags: [
-          { name: "TypeScript", icon: "typescript" },
-          { name: "Next.js", icon: "nextjs" },
+          { name: "Git", icon: "git" },
           { name: "Docker", icon: "docker" },
-          { name: "Rust", icon: "rust" },
+          { name: "Linux", icon: "linux" },
+          { name: "Ubuntu Server", icon: "ubuntu" },
+          { name: "Proxmox", icon: "proxmox" },
+          { name: "SSH", icon: "terminal" },
+          { name: "Alliance Canada", icon: "cpu" },
+          { name: "Slurm", icon: "layers" },
         ],
         images: [],
       },
@@ -263,25 +306,58 @@ const about: About = {
     title: "Awards",
     items: [
       {
-        title: "Best Paper / Outstanding Project Recognition",
-        issuer: "Reinforcement Learning & Robotics Symposium",
-        date: "2024",
+        title: "U Sports National Champion",
+        issuer: "U Sports — Golden Bears Volleyball",
+        date: "2023 – 2025",
+        highlight: true,
+        description: (
+          <>1× Gold, 1× Silver at the U Sports National Championship.</>
+        ),
+      },
+      {
+        title: "Dean's Honor Roll",
+        issuer: "University of Alberta",
+        date: "2023 – Present",
         description: (
           <>
-            Recognized for sim-to-real locomotion transfer and high-throughput GPU physics
-            benchmarking.
+            Awarded for maintaining a {'>'}= 3.5/4.0 GPA in Honors Bachelor of Science in Computing
+            Science.
           </>
         ),
       },
       {
-        title: "Dean's Honor List / Academic Distinction",
-        issuer: "Faculty of Engineering & Computer Science",
-        date: "2022",
+        title: "3× Academic All-Canadian",
+        issuer: "U Sports",
+        date: "2023 – 2026",
         description: (
           <>
-            Awarded for top academic standing in machine learning, control systems, and software
-            engineering coursework.
+            Recognized for achieving top academic standing while competing nationally as a varsity
+            student-athlete.
           </>
+        ),
+      },
+      {
+        title: "Amdahl Academic Achievement Award",
+        issuer: "University of Alberta",
+        date: "2023 – 2026",
+        description: (
+          <>Recipient of the Amdahl Academic Achievement Award for academic excellence.</>
+        ),
+      },
+      {
+        title: "Al Hamilton Award",
+        issuer: "University of Alberta",
+        date: "2023 – 2026",
+        description: (
+          <>Recipient of the Al Hamilton Award for combined academic and athletic achievement.</>
+        ),
+      },
+      {
+        title: "Canada West Championships",
+        issuer: "Canada West — Golden Bears Volleyball",
+        date: "2023 – 2025",
+        description: (
+          <>1× Gold, 1× Silver at the Canada West Championship.</>
         ),
       },
     ],

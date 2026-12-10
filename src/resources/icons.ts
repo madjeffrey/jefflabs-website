@@ -65,6 +65,14 @@ import {
   SiDocker,
   SiLinux,
   SiRust,
+  SiSqlite,
+  SiGnubash,
+  SiGit,
+  SiUbuntu,
+  SiProxmox,
+  SiNumpy,
+  SiPandas,
+  SiNextcloud,
 } from "react-icons/si";
 
 import {
@@ -80,6 +88,7 @@ import {
   FaWhatsapp,
   FaReddit,
   FaTelegram,
+  FaJava,
 } from "react-icons/fa6";
 
 export const iconLibrary = {
@@ -147,6 +156,15 @@ export const iconLibrary = {
   docker: SiDocker,
   linux: SiLinux,
   rust: SiRust,
+  sqlite: SiSqlite,
+  bash: SiGnubash,
+  git: SiGit,
+  ubuntu: SiUbuntu,
+  proxmox: SiProxmox,
+  numpy: SiNumpy,
+  pandas: SiPandas,
+  nextcloud: SiNextcloud,
+  java: FaJava,
   facebook: FaFacebook,
   pinterest: FaPinterest,
   whatsapp: FaWhatsapp,

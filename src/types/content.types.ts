@@ -133,6 +133,7 @@ export interface About extends BasePageConfig {
       issuer?: string;
       date?: string;
       description?: React.ReactNode;
+      highlight?: boolean;
     }>;
   };
 }
