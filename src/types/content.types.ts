@@ -42,6 +42,7 @@ export type Social = Array<{
   icon: IconName;
   link: string;
   essential?: boolean;
+  display?: boolean;
 }>;
 
 export interface BasePageConfig {
@@ -133,6 +134,7 @@ export interface About extends BasePageConfig {
       issuer?: string;
       date?: string;
       description?: React.ReactNode;
+      highlight?: boolean;
     }>;
   };
 }

@@ -34,7 +34,13 @@ export const PostsGrid: React.FC<PostsGridProps> = ({
   enableFilter = false,
   compact = false,
 }) => {
-  const [activeTag, setActiveTag] = useState<string>("All");
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
+
+  const toggleTag = (tag: string) => {
+    setSelectedTags((prev) =>
+      prev.includes(tag) ? prev.filter((item) => item !== tag) : [...prev, tag],
+    );
+  };
 
   const filterTags = useMemo(() => {
     const counts = new Map<string, number>(
@@ -58,9 +64,11 @@ export const PostsGrid: React.FC<PostsGridProps> = ({
   }, [posts]);
 
   const visiblePosts = useMemo(() => {
-    if (!enableFilter || activeTag === "All") return posts;
-    return posts.filter((p) => p.metadata.tag === activeTag);
-  }, [posts, enableFilter, activeTag]);
+    if (!enableFilter || selectedTags.length === 0) return posts;
+    return posts.filter((p) =>
+      Boolean(p.metadata.tag && selectedTags.includes(p.metadata.tag)),
+    );
+  }, [posts, enableFilter, selectedTags]);
 
   const gridCols =
     columns === "3"
@@ -87,7 +95,8 @@ export const PostsGrid: React.FC<PostsGridProps> = ({
     );
   }
 
-  const featuredPost = activeTag === "All" && visiblePosts.length > 1 ? visiblePosts[0] : null;
+  const featuredPost =
+    selectedTags.length === 0 && visiblePosts.length > 1 ? visiblePosts[0] : null;
   const remainingPosts = featuredPost ? visiblePosts.slice(1) : visiblePosts;
 
   return (
@@ -96,8 +105,9 @@ export const PostsGrid: React.FC<PostsGridProps> = ({
         <FilterBar
           options={filterTags}
           totalCount={posts.length}
-          activeTag={activeTag}
-          onSelect={setActiveTag}
+          selectedTags={selectedTags}
+          onToggleTag={toggleTag}
+          onClear={() => setSelectedTags([])}
           ariaLabel="Filter blog posts by category"
         />
       )}
@@ -121,7 +131,7 @@ export const PostsGrid: React.FC<PostsGridProps> = ({
 
       {visiblePosts.length === 0 && (
         <p className="py-8 text-center text-sm text-fg-muted">
-          No posts in this category yet.
+          No posts match the selected filters.
         </p>
       )}
     </div>

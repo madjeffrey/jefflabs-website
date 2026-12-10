@@ -5,6 +5,7 @@ import {
   Meta,
   Schema,
   AvatarGroup,
+  Carousel,
   Media,
   SmartLink,
   ScrollToHash,
@@ -143,14 +144,26 @@ export default async function Project({
 
       {post.metadata.images.length > 0 && (
         <div className="w-full max-w-6xl">
-          <Media
-            priority
-            enlarge
-            aspectRatio="16 / 9"
-            alt={post.metadata.title}
-            src={post.metadata.images[0]}
-            className="w-full"
-          />
+          {post.metadata.images.length > 1 ? (
+            <Carousel
+              enlarge
+              aspectRatio="16 / 9"
+              className="w-full"
+              items={post.metadata.images.map((image) => ({
+                slide: image,
+                alt: post.metadata.title,
+              }))}
+            />
+          ) : (
+            <Media
+              priority
+              enlarge
+              aspectRatio="16 / 9"
+              alt={post.metadata.title}
+              src={post.metadata.images[0]}
+              className="w-full"
+            />
+          )}
         </div>
       )}
 

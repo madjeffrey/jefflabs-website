@@ -19,6 +19,7 @@ type Metadata = {
   tag?: string;
   team: Team[];
   link?: string;
+  template?: boolean;
 };
 
 import { notFound } from "next/navigation";
@@ -49,6 +50,7 @@ function readMDXFile(filePath: string) {
     tag: typeof data.tag === "string" ? data.tag : undefined,
     team: data.team || [],
     link: data.link || "",
+    template: Boolean(data.template),
   };
 
   return { metadata, content };

@@ -132,7 +132,7 @@ export default function About() {
             {social.length > 0 && (
               <div className="mt-5 flex flex-wrap items-center justify-center gap-2 md:justify-start">
                 {social
-                  .filter((item) => item.essential)
+                  .filter((item) => item.essential && item.display !== false)
                   .map(
                     (item) =>
                       item.link && (
@@ -300,11 +300,22 @@ export default function About() {
               </h2>
               <div className="flex flex-col gap-7">
                 {about.awards.items.map((award, index) => (
-                  <div key={`${award.title}-${index}`}>
+                  <div
+                    key={`${award.title}-${index}`}
+                    className={
+                      award.highlight
+                        ? "border-l-2 border-brand/70 pl-4"
+                        : undefined
+                    }
+                  >
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <h3
                         id={award.title}
-                        className="font-heading text-lg sm:text-xl font-bold text-fg"
+                        className={
+                          award.highlight
+                            ? "font-heading text-xl sm:text-[1.35rem] font-bold tracking-tight text-fg"
+                            : "font-heading text-lg sm:text-xl font-bold text-fg"
+                        }
                       >
                         {award.title}
                       </h3>
@@ -316,7 +327,11 @@ export default function About() {
                       <div className="mt-0.5 text-sm text-brand">{award.issuer}</div>
                     )}
                     {award.description && (
-                      <div className="mt-1.5 text-sm sm:text-base leading-relaxed text-fg-muted">
+                      <div
+                        className={`mt-1.5 text-sm sm:text-base leading-relaxed ${
+                          award.highlight ? "text-fg/85" : "text-fg-muted"
+                        }`}
+                      >
                         {award.description}
                       </div>
                     )}

@@ -42,6 +42,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       {images.length > 0 && (
         <Carousel
           enlarge={false}
+          href={href}
+          className="relative z-20"
           items={images.map((image) => ({
             slide: image,
             alt: title,

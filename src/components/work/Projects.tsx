@@ -22,6 +22,9 @@ export function Projects({
   }
 
   const sortedProjects = allProjects.sort((a, b) => {
+    const aTemplate = a.metadata.template ? 1 : 0;
+    const bTemplate = b.metadata.template ? 1 : 0;
+    if (aTemplate !== bTemplate) return aTemplate - bTemplate;
     return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
   });
 

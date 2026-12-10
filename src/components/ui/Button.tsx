@@ -125,11 +125,20 @@ export const IconButton: React.FC<IconButtonProps> = ({
   size = "m",
   variant = "ghost",
   tooltip,
+  tooltipPosition = "top",
   className = "",
   ...props
 }) => {
   const btnSize =
     size === "s" ? "p-2 rounded-full" : size === "l" ? "p-3 rounded-full" : "p-2.5 rounded-full";
+  const tooltipPos =
+    tooltipPosition === "bottom"
+      ? "top-full mt-2 left-1/2 -translate-x-1/2"
+      : tooltipPosition === "left"
+        ? "right-full mr-2 top-1/2 -translate-y-1/2"
+        : tooltipPosition === "right"
+          ? "left-full ml-2 top-1/2 -translate-y-1/2"
+          : "-top-9 left-1/2 -translate-x-1/2";
   const classes = `group relative inline-flex items-center justify-center transition-all duration-200 active:scale-95 ${
     variantClasses[variant]
   } ${btnSize} ${className}`.trim();
@@ -138,7 +147,9 @@ export const IconButton: React.FC<IconButtonProps> = ({
     <>
       <Icon name={icon} size={size === "l" ? "m" : "s"} />
       {tooltip && (
-        <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-surface-elevated border border-border-strong px-2 py-1 text-[11px] font-medium text-fg opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100 z-30">
+        <span
+          className={`pointer-events-none absolute ${tooltipPos} whitespace-nowrap rounded-md bg-surface-elevated border border-border-strong px-2 py-1 text-[11px] font-medium text-fg opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100 z-30`}
+        >
           {tooltip}
         </span>
       )}
