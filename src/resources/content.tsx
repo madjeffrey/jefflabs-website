@@ -193,21 +193,21 @@ const about: About = {
         ],
         images: [],
       },
-      {
-        company: "Volleyball Alberta",
-        timeframe: "Jul. 2023 – Aug. 2025",
-        role: "Head Coach",
-        achievements: [
-          <>
-            Scaled camp interest by more than 160% (from 3 to 8 camps per summer), designing and
-            executing targeted technical training plans for 400+ athletes.
-          </>,
-          <>
-            Led large-group position-specific technical practices and structured court sessions.
-          </>,
-        ],
-        images: [],
-      },
+      // {
+      //   company: "Volleyball Alberta",
+      //   timeframe: "Jul. 2023 – Aug. 2025",
+      //   role: "Head Coach",
+      //   achievements: [
+      //     <>
+      //       Scaled camp interest by more than 160% (from 3 to 8 camps per summer), designing and
+      //       executing targeted technical training plans for 400+ athletes.
+      //     </>,
+      //     <>
+      //       Led large-group position-specific technical practices and structured court sessions.
+      //     </>,
+      //   ],
+      //   images: [],
+      // },
       {
         company: "TSN / Sportsnet",
         timeframe: "Jul. 2022 – Aug. 2025",
