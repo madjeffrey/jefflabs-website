@@ -71,7 +71,7 @@ export const Newsletter: React.FC<{ className?: string }> = ({ className = "" })
             className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-5 py-2.5 text-sm font-medium text-emerald-400"
           >
             <Icon name="check" size="s" />
-            <span>Subscribed — thank you for your curiosity.</span>
+            <span>Subscribed — thank you for your curiosity!</span>
           </div>
         ) : (
           <form
