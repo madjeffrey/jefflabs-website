@@ -345,7 +345,7 @@ const about: About = {
       {
         title: "Amdahl Academic Achievement Award",
         issuer: "University of Alberta",
-        date: "2023 – 2026",
+        date: "2026",
         description: (
           <>Recipient of the Amdahl Academic Achievement Award for academic excellence.</>
         ),
