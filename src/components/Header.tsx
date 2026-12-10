@@ -13,7 +13,9 @@ const navItems: { href: keyof typeof routes; icon: IconName; label: string }[] =
   { href: "/gallery", icon: "gallery", label: gallery.label },
 ];
 
-const headerSocials = social.filter((item) => item.essential && item.link);
+const headerSocials = social.filter(
+  (item) => item.essential && item.display !== false && item.link,
+);
 
 export const Header: React.FC = () => {
   const pathname = usePathname() ?? "";

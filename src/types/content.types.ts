@@ -42,6 +42,7 @@ export type Social = Array<{
   icon: IconName;
   link: string;
   essential?: boolean;
+  display?: boolean;
 }>;
 
 export interface BasePageConfig {

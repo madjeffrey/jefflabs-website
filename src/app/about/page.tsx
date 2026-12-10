@@ -132,7 +132,7 @@ export default function About() {
             {social.length > 0 && (
               <div className="mt-5 flex flex-wrap items-center justify-center gap-2 md:justify-start">
                 {social
-                  .filter((item) => item.essential)
+                  .filter((item) => item.essential && item.display !== false)
                   .map(
                     (item) =>
                       item.link && (
