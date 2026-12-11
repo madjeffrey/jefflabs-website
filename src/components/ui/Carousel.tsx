@@ -16,7 +16,10 @@ export interface CarouselProps {
   enlarge?: boolean;
   href?: string;
   className?: string;
+  autoAdvanceToVideoMs?: number;
 }
+
+const isVideoSlide = (src: string) => src.endsWith(".mp4") || src.endsWith(".webm");
 
 export const Carousel: React.FC<CarouselProps> = ({
   items,
@@ -24,12 +27,15 @@ export const Carousel: React.FC<CarouselProps> = ({
   enlarge = true,
   href,
   className = "",
+  autoAdvanceToVideoMs = 5000,
 }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  const [isInView, setIsInView] = useState(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const autoAdvanceDoneRef = useRef(false);
   const dragStartRef = useRef<{
     x: number;
     y: number;
@@ -42,16 +48,55 @@ export const Carousel: React.FC<CarouselProps> = ({
   const lastWheelSwitchRef = useRef(0);
 
   const itemCount = items?.length ?? 0;
+  const shouldAutoAdvanceToVideo =
+    autoAdvanceToVideoMs > 0 &&
+    itemCount >= 2 &&
+    !isVideoSlide(items[0].slide) &&
+    isVideoSlide(items[1].slide);
 
   const goPrev = useCallback(() => {
     if (itemCount <= 1) return;
+    autoAdvanceDoneRef.current = true;
     setActiveIndex((cur) => (cur === 0 ? itemCount - 1 : cur - 1));
   }, [itemCount]);
 
   const goNext = useCallback(() => {
     if (itemCount <= 1) return;
+    autoAdvanceDoneRef.current = true;
     setActiveIndex((cur) => (cur === itemCount - 1 ? 0 : cur + 1));
   }, [itemCount]);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || !shouldAutoAdvanceToVideo) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setIsInView(Boolean(entries[0]?.isIntersecting));
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldAutoAdvanceToVideo]);
+
+  useEffect(() => {
+    if (
+      !shouldAutoAdvanceToVideo ||
+      autoAdvanceDoneRef.current ||
+      !isInView ||
+      activeIndex !== 0
+    ) {
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      autoAdvanceDoneRef.current = true;
+      setActiveIndex(1);
+    }, autoAdvanceToVideoMs);
+
+    return () => clearTimeout(timer);
+  }, [shouldAutoAdvanceToVideo, isInView, activeIndex, autoAdvanceToVideoMs]);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -160,6 +205,7 @@ export const Carousel: React.FC<CarouselProps> = ({
             aspectRatio={aspectRatio}
             enlarge={enlarge}
             priority={idx <= 1}
+            active={idx === activeIndex}
             className="w-full"
           />
         </div>
@@ -274,6 +320,7 @@ export const Carousel: React.FC<CarouselProps> = ({
                 onClick={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
+                  autoAdvanceDoneRef.current = true;
                   setActiveIndex(idx);
                 }}
                 aria-label={`Go to slide ${idx + 1}`}

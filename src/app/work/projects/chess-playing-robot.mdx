@@ -1,0 +1,128 @@
+---
+title: "JODY — Autonomous Chess-Playing Robot"
+publishedAt: "2026-12-08"
+summary: "End-to-end physical chess-playing robot on a 6-DOF SO-101 arm combining dual-camera ChArUco calibration, SAM 2.1 piece localization, Stockfish planning, and closed-loop Broyden visual servoing."
+tag: "Robotics"
+images:
+  - "/images/projects/chess-robot/robot-board-setup.jpg"
+  - "/images/projects/chess-robot/demo-move.mp4"
+team:
+  - name: "Jeff Madro"
+    role: "Robot Arm Control, Kinematics & Visual Servoing"
+    avatar: "/images/profile2.jpg"
+    linkedIn: "https://www.linkedin.com/in/jeff-mad/"
+  - name: "Obaloluwa Odelana"
+    role: "Board-State Vision & Desktop GUI"
+    avatar: ""
+    linkedIn: "https://github.com/uodelana"
+  - name: "Divine Akata"
+    role: "Chess Engine & Move-to-Motion Planning"
+    avatar: ""
+    linkedIn: "https://github.com/divine-akata"
+link: "https://github.com/uodelana/final-project-cmput-312"
+---
+
+## Overview
+
+**Nov. 2026 – Dec. 2026 · CMPUT 312 (Introduction to Robotics) Final Project**
+
+Built **JODY**, an autonomous robot arm system capable of playing complete games of chess against a human opponent on a physical wooden board. Built on a 3D-printed 6-DOF **SO-101 follower arm** (Feetech STS3215 serial servos via Hugging Face LeRobot) and a fixed dual-camera rig, the system integrates overhead board-state perception, Stockfish move planning, kinematics, and closed-loop visual servoing inside a 60 FPS Raylib desktop application.
+
+While my teammates built the overhead board-state inference pipeline (`board_state`) and the Stockfish move-to-motion planner (`move_to_motion`), I designed and implemented the **`robot_arm`**, **`camera`**, and live hardware execution stack (`robot_executor.py`) — turning planned algebraic moves into reliable physical picks, captures, castling, and placements across all 64 squares.
+
+## System Pipeline
+
+```
+Overhead Cam (cam1) ──▶ board_state (homography + legal-move matching) ──▶ FEN
+                                                                            │
+                                                                            ▼
+SO-101 Hardware     ◀── robot_arm (IK + SAM 2.1 + Broyden servoing) ◀── move_to_motion (Stockfish)
+        ▲
+Side Cam (cam2) ────────┘ (vertical clearance, lateral centering & ArUco verification)
+```
+
+- **Board-State Vision (`board_state` — Obaloluwa Odelana)**: Rectifies overhead snapshots to a top-down 8×8 grid, learns bare light/dark square colors from empty middle ranks, classifies squares as empty/white/black, and matches each observation against all legal chess moves—handling castling, en passant, and promotion without per-piece classification.
+- **Engine & Move-to-Motion Planner (`move_to_motion` — Divine Akata)**: Queries **Stockfish** via `python-chess` and translates the chosen move into an ordered sequence of `MotionAction` commands (`PICK`, `PLACE`, `PLACE_OFF_BOARD`, `PROMOTE`, `HOME`), clearing captured pieces into a fixed off-board capture bucket before moving the attacking piece.
+- **Robot Arm Control & Dual-Camera Manipulation (`robot_arm` & `camera` — Jeff Madro)**: Solves forward/inverse kinematics, calibrates both cameras and the arm into a shared 3D frame, localizes off-center pieces with SAM 2.1, and drives closed-loop Broyden visual servoing for both pickup and placement.
+- **Live Desktop App & Coordinate Bridge (`jody`)**: Runs physical arm moves on a background worker thread so the Raylib interface stays responsive at 60 FPS with live dual-camera servo target overlays, automatic 64-square pixel-correspondence mapping between vision and calibrated arm coordinates, save/load game state, and a synthetic/dry-run test mode.
+
+## Kinematics & 6-Step Dual-Camera Calibration
+
+Low-cost hobby servo arms exhibit backlash, link compliance, and reach-dependent sag, so open-loop kinematics alone cannot reliably grasp narrow chess pieces on a 38.2 mm grid. I implemented a pure-NumPy **`SO101Kinematics`** solver (matching `so101_new_calib.urdf` with optional custom URDF loading) and a modular 6-step calibration pipeline:
+
+1. **Camera Intrinsics**: Captured 25 ChArUco views per camera to calibrate the 720p overhead camera (`cam1`) and 1080p side camera (`cam2`).
+2. **Synchronized Stereo Registration**: Locked both cameras together via a shared ChArUco pose to obtain the fixed stereo transform.
+3. **Chessboard Frame Registration**: Detected the 7×7 inner corners with `cv2.findChessboardCornersSB` and `solvePnP` to register both cameras to the 38.2 mm board frame (`a1` origin).
+4. **Tag-to-Tip Offset**: Measured fixed 3D offsets from the wrist to the 24 mm `DICT_5X5_1000` ArUco marker (ID 100) mounted on the stationary gripper finger and from the tag to the pinch point.
+5. **Hand-Eye Base Alignment**: Collected 15 stationary multi-height poses using `SOLVEPNP_IPPE_SQUARE` paired with SO-101 forward kinematics and solved the rigid alignment via SVD/Kabsch, refined with 4-corner (`a1`, `h1`, `h8`, `a8`) touch calibration.
+6. **Chained Board-to-Base Transform**: Chained the calibrated transforms and verified open-loop hover/touch convergence across the four board corners before handing off to closed-loop servoing.
+
+<Table
+  data={{
+    headers: ["Calibration Stage", "Method / Samples", "Measured Accuracy"],
+    rows: [
+      ["Overhead Camera Intrinsics (cam1)", "ChArUco · 25 views (1280×720)", "0.43 px mean reprojection error"],
+      ["Side Camera Intrinsics (cam2)", "ChArUco · 25 views (1920×1080)", "0.62 px mean reprojection error"],
+      ["Stereo Extrinsics (cam1 ↔ cam2)", "Synchronized ChArUco pose", "0.89 px corner reprojection error"],
+      ["Chessboard Registration", "7×7 inner corners + solvePnP (38.2 mm)", "0.95 px (cam1) / 1.50 px (cam2)"],
+      ["Hand-Eye Alignment (Base ↔ cam1)", "15 multi-height poses · IPPE + Kabsch", "10.22 mm mean residual (open-loop)"],
+      ["Piece Base Localization (SAM 2.1)", "Local Jacobian rim fit (rows 1–8)", "0.70–0.87 mm mean XY error"]
+    ]
+  }}
+/>
+
+## Piece Localization & Closed-Loop Broyden Visual Servoing
+
+Because human players rarely center pieces perfectly—and tall pieces like kings (78 mm) appear to lean radially in the overhead view—simply moving to nominal square centers caused missed grasps and collisions on crowded boards.
+
+- **SAM 2.1 + Unbiased Base-Rim Localization (`piece_tracker.py`)**: Combines empty-board CIELAB differencing and distance-transform Watershed seeding with zero-shot **SAM 2.1 (`sam2.1_b.pt` on CUDA)** to isolate the target piece from touching neighbors and shadows. Uses the exact local `cam1` projection Jacobian to fit the circular base rim—eliminating crown-lean bias on tall pieces—then back-projects the true piece center into `cam2`.
+- **Dual-Camera Broyden Servoing (`visualServo.py`, `pickup.py`, `place.py`)**: Controls 3-DOF Cartesian board-frame coordinates `[x, y, z]` via Levenberg-Marquardt IK while minimizing a 4-D dual-camera pixel error `[u_cam2, v_cam2, u_cam1, v_cam1]` using weighted Damped Least Squares and online damped Broyden rank-1 Jacobian updates.
+- **Two-Phase Pick & Place**: **Phase A (`ALIGN`)** centers the fingertip's green tracking band over the piece at safe hover height (with the side ArUco tag acting as a continuous verifier/fallback), while **Phase B (`DESCEND`)** boosts `cam2` vertical priority to descend smoothly to piece-specific grasp heights (50% height for most pieces, 25% near the base for knights) or a 5 mm board clearance on release, followed by a 275 mm high transit clearance across the board.
+
+<CodeBlock
+  highlight="18-24"
+  codes={[
+    {
+      language: "python",
+      label: "src/robot_arm/visualServo.py",
+      code: `def computeStep(self, sCurrent, sTarget, *, weights=None, maxStep=None, lockAxis=None):
+    J = self.jacobian
+    m, n = J.shape
+    lockHat = None
+    if lockAxis is not None:
+        lv = np.asarray(lockAxis, dtype=float).ravel()
+        ln = float(np.linalg.norm(lv))
+        if lv.size == n and ln > 1e-9:
+            lockHat = lv / ln
+            J = J - np.outer(J @ lockHat, lockHat)
+
+    w = np.maximum(0.0, np.asarray(weights, dtype=float).ravel())
+    error = np.where(w > 0.0, sCurrent - sTarget, 0.0)
+    Jw = J * w[:, None]
+    ew = error * w
+    dx = -self.config.gain * np.linalg.solve(
+        Jw.T @ Jw + self.config.damping * np.eye(n), Jw.T @ ew
+    )
+    return np.clip(dx, -stepLimit, stepLimit)
+
+def updateJacobian(self, actualDx, ds, *, featureMask=None):
+    normSq = float(actualDx @ actualDx)
+    if np.sqrt(normSq) < self.config.minUpdateStep:
+        return
+    residual = ds - self.jacobian @ actualDx
+    self.jacobian += self.config.broydenAlpha * np.outer(residual, actualDx) / normSq`
+    }
+  ]}
+/>
+
+## Hardware Engineering Challenges
+
+- **Far-Rank Gravitational Sag (File H)**: At maximum extension across the board, standard servo stiffness let the arm droop below its commanded Z height. We solved this with **reach-adaptive Feetech PID scheduling**—linearly interpolating motor `(P, I, D)` gains from `(32, 4, 32)` on near file A to `(64, 12, 32)` on far file H alongside reach-adaptive hover heights (`85 mm → 95 mm`).
+- **Keeping the Side ArUco Tag Visible**: Locked `wrist_roll = 90° + shoulder_pan` in the IK solver so the side-mounted ArUco marker stays oriented squarely toward `cam2` regardless of which file or rank the arm reaches.
+- **Crowded-Board Clearance**: Tuned compact gripper jaw openings (`50.0` pick / `52.5` release / `24.0` closed) and applied a fixed-finger horizontal offset so the moving jaw opens away from adjacent pieces without tipping neighboring pawns.
+
+## Technologies
+
+- **Robotics & Control**: Python, NumPy, Hugging Face LeRobot, Feetech STS3215 (SO-101 6-DOF Arm), Levenberg-Marquardt IK, Broyden Visual Servoing
+- **Computer Vision & ML**: OpenCV (ChArUco, ArUco, PnP, Watershed), Ultralytics SAM 2.1 (CUDA), Dual-Camera Stereo Calibration
+- **Chess & Application**: Stockfish, `python-chess`, Raylib, `uv`, `unittest`

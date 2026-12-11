@@ -67,12 +67,12 @@ const home: Home = {
     display: true,
     title: (
       <span className="inline-flex items-center gap-3">
-        <span className="font-medium text-fg">AlphaGo-like Agent</span>
+        <span className="font-medium text-fg">JODY — Chess-Playing Robot</span>
         <span className="h-3.5 w-px bg-border-brand" />
         <span className="text-brand">Featured work</span>
       </span>
     ),
-    href: "/work",
+    href: "/work/chess-playing-robot",
   },
   subline: (
     <>
